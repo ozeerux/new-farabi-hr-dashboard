@@ -392,7 +392,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 <p style="margin:4px 0 0;font-size:14px;color:#6b7280">{{agSub}}</p></div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-<button type="button" class="btn btn-light" onClick="{{ openAafi }}">Ask Aafi</button>
+<button type="button" class="btn btn-light" data-aafi-ask="">Ask Aafi</button>
 <button type="button" class="btn btn-dark" onClick="{{ sendAll }}" style="padding:0 18px;display:{{agBtnShow}}">{{agBtn}}</button>
 </div>
 </div>
@@ -535,34 +535,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 </div>
 </template>
 
-<template data-if="aOpen">
-<div style="position:fixed;inset:0;z-index:9100;display:flex;justify-content:flex-end">
-<div class="scrim" onClick="{{ closeAafi }}" style="position:absolute;inset:0;background:rgba(20,22,28,.32)"></div>
-<aside class="ag-drawer" role="dialog" aria-label="Ask Aafi" style="position:relative;display:flex;flex-direction:column;width:min(440px,100vw);height:100%;box-sizing:border-box;background:#fff;border-top-left-radius:28px;border-bottom-left-radius:28px;overflow:hidden;box-shadow:-24px 0 60px -30px rgba(20,22,28,.35)">
-<div style="background:#f4f2ee;padding:20px 22px;display:flex;align-items:center;gap:12px">
-<span style="flex:none;display:flex"><img src="data:image/webp;base64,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" alt="" width="40" height="40" style="border-radius:50%;display:block"></span>
-<div style="min-width:0;flex:1"><div class="hd" style="font-size:22px;line-height:1.1">Aafi</div><div style="font-size:12.5px;color:#6b7280;margin-top:2px">Your HR assistant. Answers come from your own data.</div></div>
-<button type="button" aria-label="Close" onClick="{{ closeAafi }}" style="width:36px;height:36px;border-radius:50%;border:1px solid #e3e0da;background:#fff;color:#14161c;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-</div>
-<div id="ag-msgs" style="flex:1;min-height:0;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:10px">
-<div class="ag-msg aa">Hi Hamdan. I watch documents, probation dates, profiles and onboarding across the directory. Ask me about any of them.</div>
-<template data-for="chat" data-as="m">
-<div class="ag-msg {{m.cls}}">{{m.text}}</div>
-</template>
-<template data-if="aTyping"><div class="ag-msg aa ag-typing" aria-label="Aafi is typing"><i></i><i></i><i></i></div></template>
-</div>
-<div style="padding:0 22px 12px;display:flex;flex-wrap:wrap;gap:8px">
-<template data-for="agSuggest" data-as="q">
-<button type="button" class="ag-sug" onClick="{{ q.ask }}">{{q.t}}</button>
-</template>
-</div>
-<form onSubmit="{{ agSend }}" style="display:flex;gap:8px;padding:12px 22px 20px;border-top:1px solid #efece7">
-<input id="ag-in" type="text" autocomplete="off" placeholder="Ask about people, documents or probation" aria-label="Ask Aafi" style="flex:1;min-width:0;height:42px;box-sizing:border-box;border:1px solid #e3e0da;border-radius:12px;padding:0 14px;font-size:13.5px;outline:none">
-<button type="submit" class="btn btn-dark" style="padding:0 16px">Send</button>
-</form>
-</aside>
-</div>
-</template>
+
 
 <!-- TABLE -->
 <div class="card ucard" style="margin-top:12px;border:1px solid #e8e5df;border-radius:24px;overflow:hidden;background:#fff;padding:12px 12px 0">
@@ -766,7 +739,7 @@ function rend(node,sc,out){
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { fltOpen: false, filt: { dep: [], mgr: [], loc: [], job: [] }, fd: null, fOpen: null, selUser: null, deact: {}, aOpen: /[?&]aafi=1/.test(location.search), aTyping: false, chat: [], sent: {}, tab: 'active', q: '', dept: null, floor: null, seg: null, view: 'building', colorBy: 'dept', hover: null, mapOpen: this.readOpen() };
+    this.state = { fltOpen: false, filt: { dep: [], mgr: [], loc: [], job: [] }, fd: null, fOpen: null, selUser: null, deact: {}, sent: {}, tab: 'active', q: '', dept: null, floor: null, seg: null, view: 'building', colorBy: 'dept', hover: null, mapOpen: this.readOpen() };
     this.buildData();
     this.th = 0; this.e = 1.15; this.thT = 0.55; this.eT = 0.5;
     this.ex = 0; this.exT = 0;
@@ -1180,7 +1153,7 @@ class Component extends DCLogic {
     cv.addEventListener('pointerup', this._up);
     cv.addEventListener('pointerleave', this._leave);
   }
-  componentDidUpdate() { this.needDraw = true; const m = document.getElementById('ag-msgs'); if (m) m.scrollTop = m.scrollHeight; const i = document.getElementById('ag-in'); if (i && this.state.aOpen && document.activeElement !== i) i.focus({ preventScroll: true }); }
+  componentDidUpdate() { this.needDraw = true; }
   componentWillUnmount() {
     this.fxDestroy();
     cancelAnimationFrame(this._raf);
@@ -1469,38 +1442,7 @@ class Component extends DCLogic {
     const K = { doc: 'review', inc: 'review', prob: 'track', onb: 'track', auto: 'auto' };
     return { agK: sent ? 'auto' : K[f[0]], agLabel: sent ? 'Reminder sent' : f[1], agShow: 'inline-flex' };
   }
-  agAsk(q) {
-    this.setState({ aOpen: true, aTyping: true, chat: this.state.chat.concat([{ cls: 'me', text: q }]) });
-    setTimeout(() => { this.setState({ aTyping: false, chat: this.state.chat.concat([{ cls: 'aa', text: this.agAnswer(q) }]) }); }, 650);
-  }
-  agAnswer(q) {
-    const s = q.toLowerCase(), st = this.state;
-    let ar = false; try { ar = localStorage.getItem('farabiLang') === 'ar'; } catch (e) {}
-    const unsent = [4, 36, 33, 18, 30].filter(n => !st.sent[n]).length;
-    const A = {
-      doc: ['Three documents expire within 30 days: Mohammed Abu Alola (residency, 12 days), Hassan Elsayed (driving licence, 9 days) and Amal Nasser (residency, 24 days). ' + (st.sent[4] ? 'Reminders are already sent.' : 'I can send reminders to all three now.'),
-        'ثلاث وثائق تنتهي خلال 30 يومًا: محمد أبو العلا (الإقامة، 12 يومًا)، وحسن السيد (رخصة القيادة، 9 أيام)، وأمل ناصر (الإقامة، 24 يومًا). ' + (st.sent[4] ? 'تم إرسال التذكيرات بالفعل.' : 'يمكنني إرسال تذكير للثلاثة الآن.')],
-      prob: ['Two people finish probation soon: Huda Al-Zahrani in 5 days and Noura Al-Zahrani in 12 days. Their attendance is 98% and 96%, and both have positive manager notes. I suggest confirming both.',
-        'شخصان تنتهي فترة التجربة لديهما قريبًا: هدى الزهراني بعد 5 أيام ونورة الزهراني بعد 12 يومًا. حضورهما 98% و96% ولدى كل منهما ملاحظات إيجابية من المدير. أقترح تثبيتهما.'],
-      inc: ['Two profiles have no emergency contact: Layla Khalil and Rana Mansour. ' + (st.sent[18] ? 'I already asked them to add one.' : 'I can message both and ask them to add one.'),
-        'ملفان بلا جهة اتصال للطوارئ: ليلى خليل ورنا منصور. ' + (st.sent[18] ? 'طلبتُ منهما إضافتها بالفعل.' : 'يمكنني مراسلتهما لطلب إضافتها.')],
-      onb: ['Noor Al-Ghamdi joined last week and has done 3 of 5 onboarding steps. The signed contract and bank details are still missing.',
-        'انضمت نور الغامدي الأسبوع الماضي وأكملت 3 من 5 خطوات تعريفية. العقد الموقّع وبيانات البنك ما زالت ناقصة.'],
-      act: ['Use “Send reminders” on the briefing. I will message ' + unsent + ' people, record it in the log and update their status here. Probation decisions stay with you.',
-        'استخدم زر إرسال التذكيرات في الملخص. سأراسل ' + unsent + ' أشخاص وأسجّل ذلك وأحدّث حالتهم هنا. قرارات التثبيت تبقى لك.'],
-      cnt: ['This page shows 25 of 1,472 employees. About 41% are Saudi nationals.', 'تعرض هذه الصفحة 25 من أصل 1,472 موظفًا. نحو 41% منهم سعوديون.'],
-      def: ['I can tell you about expiring documents, probation dates, incomplete profiles and new joiners. Try “Who has expiring documents?”.',
-        'يمكنني إخبارك عن الوثائق المنتهية وفترات التجربة والملفات الناقصة والموظفين الجدد. جرّب «من لديه وثائق منتهية؟».']
-    };
-    let k = 'def';
-    if (/doc|expir|residen|licen|وثائق|وثيقة|إقامة|منته/.test(s)) k = 'doc';
-    else if (/prob|confirm|تجربة|تثبيت/.test(s)) k = 'prob';
-    else if (/incomplete|missing|emergency|ناقص|طوارئ/.test(s)) k = 'inc';
-    else if (/join|onboard|new|جديد|تعريف/.test(s)) k = 'onb';
-    else if (/send|remind|fix|approve|أرسل|تذكير/.test(s)) k = 'act';
-    else if (/how many|count|total|headcount|كم|عدد/.test(s)) k = 'cnt';
-    return A[k][ar ? 1 : 0];
-  }
+  agAsk(q, opt) { window.AafiChat.open(q, opt); }
   agVals(all, st) {
     const nums = { doc: [4, 36, 33], inc: [18, 30], prob: [27, 15], onb: [37] };
     const left = (k) => nums[k].filter(n => !((k === 'doc' || k === 'inc') && st.sent[n])).length;
@@ -1508,16 +1450,11 @@ class Component extends DCLogic {
     const fix = dl + il, n = dl + il + pl + ol;
     const handled = 2 + (3 - dl) + (2 - il);
     const title = n === 0 ? 'Everything is in order' : n + (n === 1 ? ' person needs' : ' people need') + ' attention' + (fix ? '. ' + fix + ' can be fixed with one tap' : '');
-    const sug = ['Who has expiring documents?', 'Who is finishing probation?', 'Which profiles are incomplete?', 'Summarise today'];
     return {
       agTitle: title, agSub: n === 0 ? 'I sent every reminder. Probation decisions are the only thing left, and they are yours.' : 'I checked documents, profiles, probation dates and onboarding for the whole directory.',
       agStats: [{ dot: '#e8590c', n: dl, t: 'Documents expiring' }, { dot: '#c2570c', n: il, t: 'Incomplete profiles' }, { dot: '#2f5fd0', n: pl, t: 'Probation ending' }, { dot: '#2f5fd0', n: ol, t: 'Onboarding' }, { dot: '#9aa0a8', n: handled, t: 'Handled by Aafi today' }],
       agBtnShow: fix ? 'inline-flex' : 'none', agBtn: fix === 1 ? 'Send 1 reminder' : 'Send ' + fix + ' reminders',
       sendAll: () => { const o = Object.assign({}, this.state.sent); [4, 36, 33, 18, 30].forEach(k => { o[k] = true; }); this.setState({ sent: o }); },
-      openAafi: () => this.setState({ aOpen: true }), closeAafi: () => this.setState({ aOpen: false }),
-      aOpen: st.aOpen, aTyping: st.aTyping, chat: st.chat,
-      agSuggest: sug.map(q => ({ t: q, ask: () => this.agAsk(q) })),
-      agSend: (e) => { if (e && e.preventDefault) e.preventDefault(); const i = document.getElementById('ag-in'); const v = i ? i.value.trim() : ''; if (!v) return; this.agAsk(v); }
     };
   }
 
@@ -1860,4 +1797,5 @@ comp.componentDidMount&&comp.componentDidMount();
 })();
 </script><script src="aafi/farabi-mascot-v3.js?v=20261223a" defer></script>
 <script src="aafi/aafi-cream.js?v=20261223a" defer></script>
+<script src="aafi/aafi-chat.js?v=20261223c" defer></script>
 </body></html>

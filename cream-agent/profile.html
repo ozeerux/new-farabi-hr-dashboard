@@ -332,34 +332,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 </header>
 
 <main style="padding:28px 32px 56px 24px;width:100%;box-sizing:border-box">
-<template data-if="aOpen">
-<div style="position:fixed;inset:0;z-index:9100;display:flex;justify-content:flex-end">
-<div class="scrim" onClick="{{ closeAafi }}" style="position:absolute;inset:0;background:rgba(20,22,28,.32)"></div>
-<aside class="ag-drawer" role="dialog" aria-label="Ask Aafi" style="position:relative;display:flex;flex-direction:column;width:min(440px,100vw);height:100%;box-sizing:border-box;background:#fff;border-top-left-radius:28px;border-bottom-left-radius:28px;overflow:hidden;box-shadow:-24px 0 60px -30px rgba(20,22,28,.35)">
-<div style="background:#f4f2ee;padding:20px 22px;display:flex;align-items:center;gap:12px">
-<span style="flex:none;display:flex"><img src="data:image/webp;base64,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" alt="" width="40" height="40" style="border-radius:50%;display:block"></span>
-<div style="min-width:0;flex:1"><div class="hd" style="font-size:22px;line-height:1.1">Aafi</div><div style="font-size:12.5px;color:#6b7280;margin-top:2px">Your HR assistant. Answers come from your own data.</div></div>
-<button type="button" aria-label="Close" onClick="{{ closeAafi }}" style="width:36px;height:36px;border-radius:50%;border:1px solid #e3e0da;background:#fff;color:#14161c;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-</div>
-<div id="ag-msgs" style="flex:1;min-height:0;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:10px">
-<div class="ag-msg aa">Hi Hamdan. I keep an eye on your documents, leave and attendance. Ask me about any of them.</div>
-<template data-for="chat" data-as="m">
-<div class="ag-msg {{m.cls}}">{{m.text}}</div>
-</template>
-<template data-if="aTyping"><div class="ag-msg aa ag-typing" aria-label="Aafi is typing"><i></i><i></i><i></i></div></template>
-</div>
-<div style="padding:0 22px 12px;display:flex;flex-wrap:wrap;gap:8px">
-<template data-for="agSuggest" data-as="q">
-<button type="button" class="ag-sug" onClick="{{ q.ask }}">{{q.t}}</button>
-</template>
-</div>
-<form onSubmit="{{ agSend }}" style="display:flex;gap:8px;padding:12px 22px 20px;border-top:1px solid #efece7">
-<input id="ag-in" type="text" autocomplete="off" placeholder="Ask about your leave, documents or pay" aria-label="Ask Aafi" style="flex:1;min-width:0;height:42px;box-sizing:border-box;border:1px solid #e3e0da;border-radius:12px;padding:0 14px;font-size:13.5px;outline:none">
-<button type="submit" class="btn btn-dark" style="padding:0 16px">Send</button>
-</form>
-</aside>
-</div>
-</template>
+
 
 
 
@@ -400,7 +373,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 <h2 class="hd" style="margin:4px 0 0;font-size:26px;font-weight:500;line-height:1.2">{{agTitle}}</h2>
 <p style="margin:4px 0 0;font-size:14px;color:#6b7280">{{agSub}}</p></div>
 </div>
-<button type="button" class="btn btn-light" onClick="{{ openAafi }}">Ask Aafi</button>
+<button type="button" class="btn btn-light" data-aafi-ask="">Ask Aafi</button>
 </div>
 <div style="margin-top:14px">
 <template data-for="agIns" data-as="i">
@@ -559,7 +532,7 @@ function rend(node,sc,out){
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { tab: 'personal', edit: null, draft: {}, vals: {}, toast: '', pw: { o: '', n: '', c: '' }, tfa: true, aOpen: /[?&]aafi=1/.test(location.search), aTyping: false, chat: [], ag: {} };
+    this.state = { tab: 'personal', edit: null, draft: {}, vals: {}, toast: '', pw: { o: '', n: '', c: '' }, tfa: true, ag: {} };
     this.tabIds = [];
   }
   tc(s) { return s.toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
@@ -865,33 +838,8 @@ class Component extends DCLogic {
   setTab(id) { this.setState({ tab: id, edit: null }); setTimeout(() => this.fxReveal(), 60); }
   val(k, d) { const v = this.state.vals[k]; return v === undefined ? d : v; }
   /* ---- Aafi agent layer (simulated insights for this demo profile) ---- */
-  componentDidUpdate() { const m = document.getElementById('ag-msgs'); if (m) m.scrollTop = m.scrollHeight; const i = document.getElementById('ag-in'); if (i && this.state.aOpen && document.activeElement !== i) i.focus({ preventScroll: true }); }
-  agAsk(q) {
-    this.setState({ aOpen: true, aTyping: true, chat: this.state.chat.concat([{ cls: 'me', text: q }]) });
-    setTimeout(() => { this.setState({ aTyping: false, chat: this.state.chat.concat([{ cls: 'aa', text: this.agAnswer(q) }]) }); }, 650);
-  }
-  agAnswer(q) {
-    const s = q.toLowerCase(), st = this.state;
-    let ar = false; try { ar = localStorage.getItem('farabiLang') === 'ar'; } catch (e) {}
-    const A = {
-      leave: ['You have 21 days of annual leave left. 8 of them expire on 31 Dec if you do not use them. Your team is quietest on 14 – 18 Dec, so that is the easiest week to book.',
-        'لديك 21 يومًا من الإجازة السنوية. 8 منها تنتهي في 31 ديسمبر إن لم تستخدمها. فريقك أقل انشغالًا في 14 – 18 ديسمبر، وهو أنسب أسبوع للحجز.'],
-      res: [st.ag.renew ? 'Your residency expires on 9 Jan 2027, in 41 days. The renewal has started and HR knows. The next step is the fee payment.' : 'Your residency expires on 9 Jan 2027, in 41 days. Renewal takes about 10 working days, so I suggest starting this week. I can start it for you.',
-        st.ag.renew ? 'تنتهي إقامتك في 9 يناير 2027، بعد 41 يومًا. بدأ التجديد والموارد البشرية على علم. الخطوة التالية هي دفع الرسوم.' : 'تنتهي إقامتك في 9 يناير 2027، بعد 41 يومًا. يستغرق التجديد نحو 10 أيام عمل، لذا أقترح البدء هذا الأسبوع. يمكنني البدء نيابةً عنك.'],
-      pay: ['Salary reviews run every 12 months. Your last one was in March 2026, so the next is due in March 2027. Your attendance this year is 96%.',
-        'تُجرى مراجعة الرواتب كل 12 شهرًا. كانت آخر مراجعة لك في مارس 2026، لذا تحل المراجعة التالية في مارس 2027. حضورك هذا العام 96%.'],
-      att: ['November attendance is 96%, with 2 late arrivals on 12 and 19 Nov. Both are covered by an approved excuse.', 'حضورك في نوفمبر 96%، مع تأخيرين في 12 و19 نوفمبر. كلاهما مغطى باستئذان معتمد.'],
-      sum: ['Your profile is ' + this.pctNow + ' complete. You have 21 leave days left, a residency renewal due in 41 days, and 96% attendance in November.', 'ملفك مكتمل بنسبة ' + this.pctNow + '. لديك 21 يومًا إجازة، وتجديد إقامة خلال 41 يومًا، وحضور 96% في نوفمبر.'],
-      def: ['I can answer questions about your leave, documents, attendance and pay review. Try “How many leave days do I have left?”.', 'يمكنني الإجابة عن إجازتك ووثائقك وحضورك ومراجعة راتبك. جرّب «كم يومًا إجازة لدي؟».']
-    };
-    let k = 'def';
-    if (/leave|vacation|days|إجازة|يوم/.test(s)) k = 'leave';
-    else if (/residen|iqama|expire|إقامة|تنتهي/.test(s)) k = 'res';
-    else if (/salary|pay|review|raise|راتب|مراجعة/.test(s)) k = 'pay';
-    else if (/attend|late|حضور/.test(s)) k = 'att';
-    else if (/summar|profile|complete|لخّص|لخص|ملف/.test(s)) k = 'sum';
-    return A[k][ar ? 1 : 0];
-  }
+  componentDidUpdate() { }
+  agAsk(q, opt) { window.AafiChat.open(q, opt); }
   agVals(miss, missCount, pct) {
     const st = this.state; this.pctNow = pct + '%';
     const ren = !!st.ag.renew;
@@ -910,10 +858,6 @@ class Component extends DCLogic {
       agSub: 'I checked your documents, leave, attendance and profile.',
       agIns: ins,
       agDone: [{ when: '3 Nov', t: 'Reminded you about your medical licence and confirmed it was renewed' }, { when: '12 Oct', t: 'Verified your bank IBAN with the payroll file' }, { when: '1 Oct', t: 'Updated your leave balance after your September leave' }],
-      openAafi: () => this.setState({ aOpen: true }), closeAafi: () => this.setState({ aOpen: false }),
-      aOpen: st.aOpen, aTyping: st.aTyping, chat: st.chat,
-      agSuggest: ['How many leave days do I have left?', 'When does my residency expire?', 'Am I due a salary review?', 'Summarise my profile'].map(q => ({ t: q, ask: () => this.agAsk(q) })),
-      agSend: (e) => { if (e && e.preventDefault) e.preventDefault(); const i = document.getElementById('ag-in'); const v = i ? i.value.trim() : ''; if (!v) return; this.agAsk(v); }
     };
   }
 
@@ -1042,4 +986,5 @@ window.__render();
 comp.componentDidMount&&comp.componentDidMount();
 </script><script src="aafi/farabi-mascot-v3.js?v=20261223a" defer></script>
 <script src="aafi/aafi-cream.js?v=20261223a" defer></script>
+<script src="aafi/aafi-chat.js?v=20261223c" defer></script>
 </body></html>

@@ -682,7 +682,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p style="margin:4px 0 0;font-size:14px;color:#6b7280">{{agSub}}</p></div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-<a href="requests.html?aafi=1" class="btn btn-light" style="text-decoration:none">Ask Aafi</a>
+<button type="button" class="btn btn-light" data-aafi-ask="">Ask Aafi</button>
 <button type="button" class="btn btn-dark" onClick="{{ approveSafe }}" style="padding:0 18px;display:{{agBtnShow}}">{{agBtn}}</button>
 </div>
 </div>
@@ -1925,4 +1925,5 @@ window.__render();
 comp.componentDidMount&&comp.componentDidMount();
 </script><script src="aafi/farabi-mascot-v3.js?v=20261223a" defer></script>
 <script src="aafi/aafi-cream.js?v=20261223a" defer></script>
+<script src="aafi/aafi-chat.js?v=20261223c" defer></script>
 </body></html>

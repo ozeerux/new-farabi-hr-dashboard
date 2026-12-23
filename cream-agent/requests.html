@@ -448,7 +448,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 <p style="margin:4px 0 0;font-size:14px;color:#6b7280">{{agSub}}</p></div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-<button type="button" class="btn btn-light" onClick="{{ openAafi }}">Ask Aafi</button>
+<button type="button" class="btn btn-light" data-aafi-ask="">Ask Aafi</button>
 <button type="button" class="btn btn-dark" onClick="{{ approveSafe }}" style="padding:0 18px;display:{{agBtnShow}}">{{agBtn}}</button>
 </div>
 </div>
@@ -577,34 +577,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 </section>
 
 
-<template data-if="aOpen">
-<div style="position:fixed;inset:0;z-index:9100;display:flex;justify-content:flex-end">
-<div class="scrim" onClick="{{ closeAafi }}" style="position:absolute;inset:0;background:rgba(20,22,28,.32)"></div>
-<aside class="ag-drawer" role="dialog" aria-label="Ask Aafi" style="position:relative;display:flex;flex-direction:column;width:min(440px,100vw);height:100%;box-sizing:border-box;background:#fff;border-top-left-radius:28px;border-bottom-left-radius:28px;overflow:hidden;box-shadow:-24px 0 60px -30px rgba(20,22,28,.35)">
-<div style="background:#f4f2ee;padding:20px 22px;display:flex;align-items:center;gap:12px">
-<span style="flex:none;display:flex"><img src="data:image/webp;base64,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" alt="" width="40" height="40" style="border-radius:50%;display:block"></span>
-<div style="min-width:0;flex:1"><div class="hd" style="font-size:22px;line-height:1.1">Aafi</div><div style="font-size:12.5px;color:#6b7280;margin-top:2px">Your HR assistant. Answers come from your own data.</div></div>
-<button type="button" aria-label="Close" onClick="{{ closeAafi }}" style="width:36px;height:36px;border-radius:50%;border:1px solid #e3e0da;background:#fff;color:#14161c;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-</div>
-<div id="ag-msgs" style="flex:1;min-height:0;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:10px">
-<div class="ag-msg aa">Hi Hamdan. I check every request against policy, leave balances and team coverage. Ask me anything about them.</div>
-<template data-for="chat" data-as="m">
-<div class="ag-msg {{m.cls}}">{{m.text}}</div>
-</template>
-<template data-if="aTyping"><div class="ag-msg aa ag-typing" aria-label="Aafi is typing"><i></i><i></i><i></i></div></template>
-</div>
-<div style="padding:0 22px 12px;display:flex;flex-wrap:wrap;gap:8px">
-<template data-for="agSuggest" data-as="q">
-<button type="button" class="ag-sug" onClick="{{ q.ask }}">{{q.t}}</button>
-</template>
-</div>
-<form onSubmit="{{ agSend }}" style="display:flex;gap:8px;padding:12px 22px 20px;border-top:1px solid #efece7">
-<input id="ag-in" type="text" autocomplete="off" placeholder="Ask about a request or who is away" aria-label="Ask Aafi" style="flex:1;min-width:0;height:42px;box-sizing:border-box;border:1px solid #e3e0da;border-radius:12px;padding:0 14px;font-size:13.5px;outline:none">
-<button type="submit" class="btn btn-dark" style="padding:0 16px">Send</button>
-</form>
-</aside>
-</div>
-</template>
+
 
 <template data-if="sheetOpen">
 <div style="position:fixed;inset:0;z-index:200;display:flex;justify-content:flex-end">
@@ -740,7 +713,7 @@ function rend(node,sc,out){
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { tab: 'all', scope: 'all', q: '', sel: null, sheetTab: 'details', over: {}, comments: {}, draft: '', aOpen: /[?&]aafi=1/.test(location.search), aTyping: false, chat: [], aLog: [] };
+    this.state = { tab: 'all', scope: 'all', q: '', sel: null, sheetTab: 'details', over: {}, comments: {}, draft: '', aLog: [] };
     this.tabIds = ['all', 'requested', 'approved', 'rejected', 'cancelled'];
   }
   tc(s) { return s.toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
@@ -1081,49 +1054,7 @@ class Component extends DCLogic {
     ids.forEach(id => { o[id] = 'Approved'; lg.unshift({ id, time: this.agTime(), text: 'Approved ' + (this.agName[id] || id), why: why }); });
     this.setState({ over: o, aLog: lg });
   }
-  agAsk(q) {
-    const st = this.state;
-    this.setState({ aOpen: true, aTyping: true, chat: st.chat.concat([{ cls: 'me', text: q }]) });
-    setTimeout(() => { this.setState({ aTyping: false, chat: this.state.chat.concat([{ cls: 'aa', text: this.agAnswer(q) }]) }); }, 650);
-  }
-  agAnswer(q) {
-    const s = q.toLowerCase(), st = this.state;
-    let ar = false; try { ar = localStorage.getItem('farabiLang') === 'ar'; } catch (e) {}
-    const left = ['CRUy4kfNZA', 'ETRq7mHsUV', 'WTa5gYh1Xq'].filter(id => !st.over[id]).length;
-    const A = {
-      basim: ['Basim’s bereavement leave is within policy. The only issue is cover: Hamdan, who has the same role, is away 1 – 3 Dec. On 2 and 3 Dec only 1 of 3 Technical Services Consultants would be at work, and the minimum is 2. I suggest approving it and arranging cover for those two days.',
-        'إجازة الوفاة لباسم ضمن السياسة. المشكلة الوحيدة هي التغطية: حمدان، صاحب الدور نفسه، غائب من 1 إلى 3 ديسمبر. يومي 2 و3 ديسمبر سيكون 1 فقط من 3 مستشاري الخدمات التقنية على رأس العمل، والحد الأدنى 2. أقترح الموافقة مع ترتيب البديل لهذين اليومين.'],
-      moh: ['Mohammed’s full-day excuse for Tue 1 Dec is safe. It is his first this month (the limit is 2), the reason is accepted, and Administration is fully staffed that day.',
-        'استئذان محمد ليوم الثلاثاء 1 ديسمبر آمن. هو أول استئذان له هذا الشهر (الحد 2)، والسبب مقبول، والإدارة مكتملة الكادر في ذلك اليوم.'],
-      swap: ['The shift swap on Thu 3 Dec is safe. Tariq Haddad confirmed it, both have the same skills for the evening shift, and no overtime is added.',
-        'تبديل المناوبة يوم الخميس 3 ديسمبر آمن. أكّد طارق حداد الموافقة، ولدى الاثنين المهارات نفسها للمناوبة المسائية، ولا تُضاف ساعات إضافية.'],
-      a1: ['On Tue 1 Dec: Hamdan Ghanem Hamad (sick leave) is away, and Mohammed Ahmed Abdulqader Abu Alola has a pending full-day excuse.',
-        'يوم الثلاثاء 1 ديسمبر: حمدان غانم حمد في إجازة مرضية، ولدى محمد أحمد عبدالقادر أبو العلا طلب استئذان ليوم كامل قيد الانتظار.'],
-      a2: ['On Wed 2 Dec: Hamdan Ghanem Hamad (sick leave) and Basim Hamdan Ghanem Almasri (bereavement, pending). Both are Technical Services Consultants.',
-        'يوم الأربعاء 2 ديسمبر: حمدان غانم حمد (إجازة مرضية) وباسم حمدان غانم المصري (وفاة، قيد الانتظار). كلاهما مستشار خدمات تقنية.'],
-      a3: ['On Thu 3 Dec: Hamdan Ghanem Hamad (sick leave), Basim Hamdan Ghanem Almasri (bereavement, pending), and Moustafa Elsayed has a shift swap with Tariq Haddad.',
-        'يوم الخميس 3 ديسمبر: حمدان (إجازة مرضية)، وباسم (وفاة، قيد الانتظار)، ولدى مصطفى السيد تبديل مناوبة مع طارق حداد.'],
-      a0: ['The busiest days in the next three weeks are Wed 2 and Thu 3 Dec, with 2 people away. You can see everyone on the Who’s away timeline below.',
-        'أكثر الأيام ازدحامًا خلال الأسابيع الثلاثة القادمة هما الأربعاء 2 والخميس 3 ديسمبر بغياب شخصين. يمكنك رؤية الجميع في الجدول الزمني «من سيغيب» أدناه.'],
-      ap: ['Two requests are safe: Mohammed’s excuse and Moustafa’s shift swap. Use “Approve safe requests” on the briefing and I will record it in the activity log, with undo. I would hold Basim’s until you decide on cover.',
-        'طلبان آمنان: استئذان محمد وتبديل مناوبة مصطفى. استخدم زر الموافقة على الطلبات الآمنة في الملخص وسأسجّل ذلك في سجل النشاط مع إمكانية التراجع. سأُبقي طلب باسم حتى تقرر بشأن التغطية.'],
-      bal: ['Hamdan has 21 annual leave days (8 used) and 30 sick days (3 used). Basim has 21 annual days (5 used).',
-        'لدى حمدان 21 يومًا إجازة سنوية (استُخدم 8) و30 يومًا مرضية (استُخدم 3). ولدى باسم 21 يومًا سنوية (استُخدم 5).'],
-      sum: left ? ['You have ' + left + ' request' + (left === 1 ? '' : 's') + ' waiting. I handled 4 today and I am following up on 1 more.', 'لديك ' + left + (left === 1 ? ' طلب' : ' طلبات') + ' بانتظارك. أنجزتُ 4 اليوم وأتابع طلبًا آخر.']
-        : ['You are all caught up. I handled 4 requests today and I am following up on 1 more.', 'لا شيء ينتظرك. أنجزتُ 4 طلبات اليوم وأتابع طلبًا آخر.'],
-      def: ['I can answer questions about requests, leave balances, who is away and team coverage. Try “Who is away on 2 Dec?” or “Why does Basim’s request need me?”.',
-        'يمكنني الإجابة عن الطلبات وأرصدة الإجازات ومن غاب وتغطية الفريق. جرّب «من غائب يوم 2 ديسمبر؟».']
-    };
-    let k = 'def';
-    if (/basim|bereave|cover|needs? (me|you)|flag|why|باسم|وفاة|يحتاج/.test(s)) k = 'basim';
-    else if (/mohammed|excuse|محمد|استئذان/.test(s)) k = 'moh';
-    else if (/moustafa|swap|tariq|مصطفى|تبديل|طارق/.test(s)) k = 'swap';
-    else if (/away|who|off|absent|غائب|غاب|من /.test(s)) k = /\b1\b.*dec|dec.*\b1\b|tue|1 ديسمبر|الثلاثاء/.test(s) ? 'a1' : /\b2\b.*dec|dec.*\b2\b|wed|2 ديسمبر|الأربعاء/.test(s) ? 'a2' : /\b3\b.*dec|dec.*\b3\b|thu|3 ديسمبر|الخميس/.test(s) ? 'a3' : 'a0';
-    else if (/approve|safe|all|آمن|وافق/.test(s)) k = 'ap';
-    else if (/balance|days left|how many|رصيد|كم/.test(s)) k = 'bal';
-    else if (/summar|today|brief|status|waiting|لخّص|لخص|اليوم/.test(s)) k = 'sum';
-    return A[k][ar ? 1 : 0];
-  }
+  agAsk(q, opt) { window.AafiChat.open(q, opt); }
   agVals(all, st) {
     const pend = this.agPending(all, st);
     const safe = pend.filter(r => (this.agData(r.id) || {}).k === 'safe');
@@ -1153,27 +1084,23 @@ class Component extends DCLogic {
       { time: '07:31', text: 'Flagged a resignation to HR (DZk2wVa6Tp)', why: 'The notice period is shorter than the contract requires' }];
     const dyn = st.aLog.map((e, i) => ({ time: e.time, text: e.text, why: e.why, undoShow: 'inline-flex', undo: () => this.agUndo(e.id) }));
     const agLog = dyn.concat(seeded.map(e => Object.assign({ undoShow: 'none', undo: () => {} }, e)));
-    const sug = [['Who is away on 2 Dec?'], ['Why does Basim’s request need me?'], ['Which requests are safe to approve?'], ['Summarise today']];
     return {
       agTitle: title, agSub: sub, agStats: stats, agBtnShow: safe.length ? 'inline-flex' : 'none',
       agBtn: safe.length === 1 ? 'Approve 1 safe request' : 'Approve ' + safe.length + ' safe requests',
-      openAafi: () => this.setState({ aOpen: true }), closeAafi: () => this.setState({ aOpen: false }),
       approveSafe: () => this.agApproveIds(safe.map(r => r.id), 'You approved Aafi’s recommendation'),
       agCard: !!(sel && d), agSel, agReasons: reasons, agHasSug: !!(agSel.sug && !canUndo), agCanAct: canAct, agCanUndo: canUndo,
       agApprove: () => this.agApproveIds([sel.id], 'You approved Aafi’s recommendation'),
       agReject: () => { const o = Object.assign({}, this.state.over); o[sel.id] = 'Rejected'; this.setState({ over: o }); },
       agUndoSel: () => this.agUndo(sel.id),
-      agAskAbout: () => this.agAsk(sel.requester.split(' ')[0] + '’s request: why ' + (d && d.k === 'review' ? 'does it need me?' : 'is it safe?')),
-      aOpen: st.aOpen, aTyping: st.aTyping, chat: st.chat, agLog,
-      agSuggest: sug.map(q => ({ t: q[0], ask: () => this.agAsk(q[0]) })),
-      agSend: (e) => { if (e && e.preventDefault) e.preventDefault(); const i = document.getElementById('ag-in'); const v = i ? i.value.trim() : ''; if (!v) return; this.agAsk(v); }
+      agAskAbout: () => this.agAsk(sel.requester.split(' ')[0] + '’s request: why ' + (d && d.k === 'review' ? 'does it need me?' : 'is it safe?'), { req: sel.id }),
+      agLog,
     };
   }
   agUndo(id) {
     const st = this.state, o = Object.assign({}, st.over); delete o[id];
     this.setState({ over: o, aLog: st.aLog.filter(e => e.id !== id) });
   }
-  componentDidUpdate() { this.fxTabs(false); const m = document.getElementById('ag-msgs'); if (m) m.scrollTop = m.scrollHeight; const i = document.getElementById('ag-in'); if (i && this.state.aOpen && document.activeElement !== i) i.focus({ preventScroll: true }); }
+  componentDidUpdate() { this.fxTabs(false); }
 
   componentWillUnmount() { this.fxDestroy(); }
   setTab(id) { this.setState({ tab: id }); setTimeout(() => this.fxTabs(true), 0); setTimeout(() => this.fxReveal(), 60); setTimeout(() => this.fxReveal(), 200); }
@@ -1337,6 +1264,7 @@ window.__render();
 comp.componentDidMount&&comp.componentDidMount();
 </script><script src="aafi/farabi-mascot-v3.js?v=20261223a" defer></script>
 <script src="aafi/aafi-cream.js?v=20261223a" defer></script>
+<script src="aafi/aafi-chat.js?v=20261223c" defer></script>
 <script id="uscroll-js">
 (function(){
   /* Smooth, eased wheel scrolling for the Requests page (same engine as Users).
