@@ -143,7 +143,102 @@ button[aria-label="اللغة"]::after{content:"EN";font:600 11.5px/1 'Bricolage
 .th{text-transform:uppercase;letter-spacing:.05em;font-size:11.5px;color:#7b818b}
 @media (prefers-reduced-motion:reduce){.card,.card::before{transition:none}}
 </style>
-<style id="side-weight">.side .nav-a{font-weight:400!important;transition:color .15s}.side .nav-a:hover{font-weight:500!important}.side .nav-a[style*="font-weight:600"]{font-weight:500!important}</style></head><body>
+<style id="side-weight">.side .nav-a{font-weight:400!important;transition:color .15s}.side .nav-a:hover{font-weight:500!important}.side .nav-a[style*="font-weight:600"]{font-weight:500!important}</style><style id="row-hover-css">table .td{position:relative;isolation:isolate;transition:background .2s ease,border-color .2s ease}table .td::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;bottom:-1px;z-index:-1;pointer-events:none;background:#faf9f6;opacity:0;transform:scaleY(.35);transform-origin:50% 50%;transition:opacity .2s ease,transform .34s cubic-bezier(.2,.9,.25,1.12)}table tbody tr:hover>.td{z-index:2;background:transparent!important;border-left-color:transparent!important;border-right-color:transparent!important}table tbody tr:hover>.td::before{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){table .td::before{transition:opacity .15s ease;transform:none}}</style><style id="uscroll-css">
+.uscroll{max-height:var(--uh,none);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d6d2ca transparent}
+.uscroll thead th{position:sticky;top:0;z-index:3}
+.uscroll::-webkit-scrollbar{width:8px;height:8px}.uscroll::-webkit-scrollbar-thumb{background:#d6d2ca;border-radius:4px}
+.ucard.pinned{box-shadow:0 10px 30px -22px rgba(20,22,28,.35)}
+</style><style id="skel-css">
+html.skel .ucard tbody tr{pointer-events:none}
+html.skel .ucard tbody .td>*{visibility:hidden}
+html.skel .ucard tbody .td{color:transparent!important}
+html.skel .ucard tbody .td::after{content:"";position:absolute;left:16px;top:50%;max-width:calc(100% - 28px);background-repeat:no-repeat;animation:skPulse 1.1s ease-in-out infinite alternate}
+html[dir=rtl].skel .ucard tbody .td::after{left:auto;right:16px}
+@keyframes skPulse{from{opacity:.5}to{opacity:1}}
+html.skel-in .ucard tbody tr{animation:skIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes skIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+html.skel-in .ucard tbody tr:nth-child(2){animation-delay:35ms}
+html.skel-in .ucard tbody tr:nth-child(3){animation-delay:70ms}
+html.skel-in .ucard tbody tr:nth-child(4){animation-delay:105ms}
+html.skel-in .ucard tbody tr:nth-child(5){animation-delay:140ms}
+html.skel-in .ucard tbody tr:nth-child(6){animation-delay:175ms}
+html.skel-in .ucard tbody tr:nth-child(7){animation-delay:210ms}
+html.skel-in .ucard tbody tr:nth-child(8){animation-delay:245ms}
+html.skel-in .ucard tbody tr:nth-child(9){animation-delay:280ms}
+html.skel-in .ucard tbody tr:nth-child(10){animation-delay:315ms}
+html.skel-in .ucard tbody tr:nth-child(11){animation-delay:350ms}
+html.skel-in .ucard tbody tr:nth-child(12){animation-delay:385ms}
+html.skel-in .ucard tbody tr:nth-child(n+13){animation-delay:420ms}
+@media (prefers-reduced-motion:reduce){html.skel .ucard tbody .td::after{animation:none;opacity:.8}html.skel-in .ucard tbody tr{animation:none}}
+html.skel .ucard tbody .td:nth-child(1)::after{width:16px;height:16px;margin-top:-8px;background:#ebe8e2;border-radius:4px;left:14px}
+html.skel .ucard tbody .td:nth-child(2)::after{width:70%;height:14px;margin-top:-7px;background:#ebe8e2;border-radius:6px}
+html.skel .ucard tbody .td:nth-child(3)::after{width:150px;height:56px;margin-top:-28px;background:linear-gradient(#ebe8e2,#ebe8e2) 0 0/68px 22px no-repeat,linear-gradient(#ebe8e2,#ebe8e2) 76px 0/70px 22px no-repeat,linear-gradient(#ebe8e2,#ebe8e2) 0 32px/140px 24px no-repeat;border-radius:6px}
+html.skel .ucard tbody .td:nth-child(4)::after{width:170px;height:36px;margin-top:-18px;background:radial-gradient(circle 18px at 18px 50%,#ebe8e2 17.5px,transparent 18px),linear-gradient(#ebe8e2,#ebe8e2) 48px 50%/122px 12px no-repeat;background-repeat:no-repeat;border-radius:6px}
+html.skel .ucard tbody .td:nth-child(5)::after{width:56%;height:12px;margin-top:-6px;background:#ebe8e2;border-radius:6px}
+html.skel .ucard tbody .td:nth-child(6)::after{width:64%;height:12px;margin-top:-6px;background:#ebe8e2;border-radius:6px}
+html.skel .ucard tbody .td:nth-child(7)::after{width:48%;height:12px;margin-top:-6px;background:#ebe8e2;border-radius:6px}
+</style><script id="skel-js">(function(){var d=document.documentElement,HOLD=3500;d.classList.add('skel');function reveal(){d.classList.remove('skel');d.classList.add('skel-in');setTimeout(function(){d.classList.remove('skel-in')},1100)}function seen(){var f=document.getElementById('fpl');if(f&&!f.classList.contains('out'))return false;var c=document.querySelector('.ucard');if(!c)return true;var r=c.getBoundingClientRect();return r.top<innerHeight*.8&&r.bottom>0}function wait(){if(seen()){setTimeout(reveal,HOLD);return}setTimeout(wait,150)}if(document.readyState==='complete')wait();else window.addEventListener('load',wait)})();</script><style id="wa-css">
+.wa-mono{font-family:inherit}
+.wa-hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 28px;border-bottom:1px solid #eeebe6}
+.wa-hd h2{margin:0;font-size:22px;font-weight:500;line-height:1.2;color:#14161c}
+.wa-most{font-size:13.5px;color:#4b5563}
+.wa-sc{overflow-x:auto}
+.wa-in{min-width:1080px}
+.wa-row{display:grid;grid-template-columns:280px 1fr;border-bottom:1px solid #f0eeea}
+.wa-nm{padding:12px 28px;display:flex;flex-direction:column;justify-content:center;gap:3px;border-inline-end:1px solid #f0eeea;min-width:0}
+.wa-nm b{font-weight:500;font-size:14.5px;color:#14161c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-nm span{font-size:13px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-head .wa-nm{font-size:13.5px;color:#4b5563}
+.wa-tr{position:relative;display:grid;grid-template-columns:repeat(21,minmax(0,1fr))}
+.wa-c{border-inline-end:1px solid #f3f1ed;min-height:66px}
+.wa-c.we,.wa-d.we{background:repeating-linear-gradient(0deg,#f8f7f4 0 3px,#f2f0ec 3px 4px)}
+.wa-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14px 0;font-size:11.5px;font-weight:500;color:#9aa0a8;border-inline-end:1px solid transparent}
+.wa-d b{font-weight:500;font-size:14px;color:#14161c;min-width:28px;height:24px;display:grid;place-items:center;border-radius:6px;font-variant-numeric:tabular-nums}
+.wa-d.today b{background:#14161c;color:#fff}
+.wa-bar{position:absolute;top:50%;height:40px;margin-top:-20px;box-sizing:border-box;border-radius:7px;padding:0 12px;font:500 13.5px/1 'Bricolage Grotesque',system-ui,sans-serif;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:1.5px solid transparent;transition:box-shadow .15s,filter .15s}
+.wa-ok{background:#14161c;color:#fff}
+.wa-wait{background:#f1efea;border-color:#b9b4aa;color:#14161c}
+.wa-swap{background:#fff;border-color:#c9c5bd;border-style:dashed;color:#4b5563}
+.wa-part{height:20px;margin-top:-10px;border-radius:10px;padding:0}
+.wa-clip{border-start-end-radius:0;border-end-end-radius:0}
+.wa-bar:hover{box-shadow:0 3px 10px rgba(20,22,28,.14);filter:brightness(.98)}
+.wa-bar:focus-visible{outline:2px solid #14161c;outline-offset:2px}
+.wa-foot .wa-c{min-height:54px;display:grid;place-items:center;font-size:13.5px;color:#4b5563;font-variant-numeric:tabular-nums}
+.wa-foot .wa-c.hi{color:#b42318;font-weight:600}
+.wa-foot .wa-nm{font-size:14px;color:#4b5563}
+.wa-leg{display:flex;align-items:center;gap:28px;padding:18px 28px;font-size:13.5px;color:#4b5563;flex-wrap:wrap}
+.wa-leg span{display:inline-flex;align-items:center;gap:10px}
+.wa-leg i{display:inline-block;width:24px;height:12px;border-radius:4px;box-sizing:border-box;border:1.5px solid transparent}
+.wa-hint{margin-inline-start:auto}
+.ap-st{display:flex;gap:14px}
+.ap-rail{display:flex;flex-direction:column;align-items:center;flex:none}
+.ap-c{width:32px;height:32px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;font-size:13px;font-weight:500;flex:none}
+.ap-c.done{background:#3f7d58;color:#fff}
+.ap-c.cur{border:1.5px solid #b07a2a;color:#a8691f;background:#fff}
+.ap-c.todo{border:1.5px solid #dcd9d3;color:#6b7280;background:#fff}
+.ap-c.rej{background:#d92d20;color:#fff}
+.ap-ln{width:1.5px;flex:1;min-height:18px;margin:2px 0}
+.ap-bd{padding-bottom:20px;min-width:0;flex:1}
+.ap-role{font-size:12px;color:#6b7280;margin-top:1px}
+.ap-who{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}
+.ap-who img{width:32px;height:32px;border-radius:50%;display:block;flex:none;background:#ebe9e5}
+.ap-who b{font-weight:500;font-size:15px;color:#14161c}
+.ap-you{font-size:11px;color:#6b7280;border:1px solid #dcd9d3;border-radius:6px;padding:2px 6px}
+.ap-state{font-size:13px;margin-top:6px}
+.ap-note{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:#6b7280}
+.ap-badge{display:inline-flex;align-items:center;margin-inline-start:6px;background:#14161c;color:#fff;border-radius:7px;padding:2px 7px;font-size:12px;font-weight:600;line-height:1.2;vertical-align:1px}
+</style><style id="wa-tip-css">
+#wa-tip{position:fixed;z-index:120;width:248px;box-sizing:border-box;background:#fff;border:1px solid #e8e5df;border-radius:14px;box-shadow:0 18px 40px -14px rgba(20,22,28,.28),0 2px 6px rgba(20,22,28,.06);padding:14px 16px 12px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .18s cubic-bezier(.2,.8,.2,1);font-size:12.5px;color:#4b5563}
+#wa-tip.on{opacity:1;transform:none}
+#wa-tip .tn{font-size:14px;font-weight:600;color:#14161c}
+#wa-tip .tt{margin-top:2px;color:#6b7280}
+#wa-tip dl{margin:10px 0 0;padding-top:10px;border-top:1px solid #f0eeea;display:grid;grid-template-columns:auto 1fr;gap:7px 14px}
+#wa-tip dt{color:#9aa0a8}
+#wa-tip dd{margin:0;color:#14161c;font-weight:500;text-align:end;font-variant-numeric:tabular-nums}
+#wa-tip dd i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
+#wa-tip .wa-th{margin-top:10px;font-size:11.5px;color:#9aa0a8}
+@media (prefers-reduced-motion:reduce){#wa-tip{transition:none;transform:none}}
+</style></head><body>
 <!--FPL-->
 <style id="fpl-css">
 #fpl{position:fixed;inset:0;z-index:2147483000;background:#f4f2ee;display:grid;place-items:center;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#14161c;
@@ -335,8 +430,26 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 </template>
 </div>
 
-<section class="card" style="margin-top:12px;border:1px solid #e8e5df;background:#fff;border-radius:24px;padding:20px">
-<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+<section class="card wa" aria-label="Who's away, next three weeks" style="margin-top:12px;border:1px solid #e8e5df;background:#fff;border-radius:24px;overflow:hidden">
+<div class="wa-hd"><h2 class="hd">Who’s away, next three weeks</h2><span class="wa-most">{{waMost}}</span></div>
+<div class="wa-sc"><div class="wa-in">
+<div class="wa-row wa-head"><div class="wa-nm">November – December</div><div class="wa-tr">
+<template data-for="waDays" data-as="d"><div class="wa-d {{d.cls}}"><span class="wa-mono" data-no-i18n>{{d.l}}</span><b data-no-i18n>{{d.n}}</b></div></template>
+</div></div>
+<template data-for="waRows" data-as="p">
+<div class="wa-row"><div class="wa-nm"><b>{{p.name}}</b><span>{{p.sub}}</span></div><div class="wa-tr">
+<template data-for="p.cells" data-as="c"><div class="wa-c {{c.cls}}"></div></template>
+<button type="button" class="wa-bar {{p.cls}}" style="inset-inline-start:calc({{p.l}}% + 3px);width:calc({{p.w}}% - 6px)" onClick="{{ p.open }}" aria-label="{{p.aria}}" data-tn="{{p.name}}" data-tt="{{p.tType}}" data-td="{{p.tDates}}" data-tu="{{p.tDur}}" data-ts="{{p.tStatus}}" data-ti="{{p.tId}}">{{p.label}}</button>
+</div></div>
+</template>
+<div class="wa-row wa-foot"><div class="wa-nm">People away</div><div class="wa-tr">
+<template data-for="waCount" data-as="c"><div class="wa-c {{c.cls}}" data-no-i18n>{{c.v}}</div></template>
+</div></div>
+</div></div>
+<div class="wa-leg"><span><i style="background:#14161c"></i>Approved</span><span><i style="background:#f1efea;border-color:#b9b4aa"></i>Waiting for approval</span><span><i style="background:#fff;border-color:#c9c5bd;border-style:dashed"></i>Shift swap</span><span><i style="background:repeating-linear-gradient(0deg,#f8f7f4 0 3px,#f2f0ec 3px 4px);border-color:#eeebe6"></i>Weekend</span><span class="wa-hint">Select a bar to open the request</span></div>
+</section>
+<section class="card ucard" style="margin-top:12px;border:1px solid #e8e5df;background:#fff;border-radius:24px;padding:20px">
+<div class="ubar" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
 <div id="tabbar" role="tablist" aria-label="Request status" style="position:relative;display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;background:#f4f2ee;border-radius:14px">
 <span id="tabind" aria-hidden="true" style="position:absolute;left:0;top:4px;bottom:4px;width:0;box-sizing:border-box;border-radius:10px;background:#fff;border:1px solid #e3e0da;box-shadow:0 1px 3px rgba(20,22,28,.1);pointer-events:none;will-change:transform,width"></span>
 <template data-for="tabs" data-as="t">
@@ -350,7 +463,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 </div>
 
 <div style="margin-top:16px;border:1px solid #efece7;border-radius:20px;overflow:hidden;padding:0">
-<div style="overflow-x:auto">
+<div class="uscroll" style="overflow-x:auto">
 <table style="width:100%;min-width:980px;border-collapse:separate;border-spacing:0;font-size:13px">
 <thead><tr style="background:#f5f4f1">
 <th class="th" style="width:44px;padding-left:16px;background:#f5f4f1"><input type="checkbox" class="cb" aria-label="Select all requests"></th>
@@ -406,7 +519,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 </div>
 <div role="tablist" aria-label="Request sections" style="display:flex;margin-top:18px">
 <template data-for="sheetTabs" data-as="t">
-<button type="button" role="tab" class="scope-b" onClick="{{ t.pick }}" aria-selected="{{ t.on }}" style="margin-right:24px">{{t.label}}</button>
+<button type="button" role="tab" class="scope-b" onClick="{{ t.pick }}" aria-selected="{{ t.on }}" style="margin-right:24px">{{t.label}}<span class="ap-badge" style="display:{{t.bd}}" data-no-i18n>{{t.badge}}</span></button>
 </template>
 </div>
 </div>
@@ -450,22 +563,15 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 </template>
 
 <template data-if="showApprovers">
-<p style="margin:0 0 6px;font-size:13px;color:#6b7280">Each request moves through its approvers in order.</p>
-<div style="margin-top:8px">
+<div style="margin-top:4px">
 <template data-for="chain" data-as="a">
-<div style="display:flex;gap:14px">
-<div style="display:flex;flex-direction:column;align-items:center">
-<span style="width:26px;height:26px;border-radius:50%;box-sizing:border-box;background:{{a.bg}};border:{{a.bd}};display:flex;align-items:center;justify-content:center;color:#fff;flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{a.check}}"><path d="M5 12l5 5 9-10"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" style="display:{{a.cross}}"><path d="M6 6l12 12M18 6L6 18"></path></svg><span style="display:{{a.dot}};width:7px;height:7px;border-radius:50%;background:#14161c"></span></span>
-<span style="flex:1;width:2px;min-height:28px;background:{{a.line}};display:{{a.lineShow}}"></span>
-</div>
-<div style="display:flex;align-items:flex-start;gap:12px;padding-bottom:22px;flex:1;min-width:0">
-<img src="{{a.av}}" width="40" height="40" alt="" style="width:40px;height:40px;border-radius:50%;display:block;flex:none">
-<div style="min-width:0;flex:1"><div style="font-size:14px;font-weight:600">{{a.name}}</div><div style="font-size:12.5px;color:#6b7280;margin-top:2px">{{a.role}}</div></div>
-<span style="font-size:12px;font-weight:600;color:{{a.fg}};white-space:nowrap">{{a.state}}</span>
-</div>
+<div class="ap-st">
+<div class="ap-rail"><span class="ap-c {{a.cls}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{a.check}}"><path d="M5 12l5 5 9-10"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{a.cross}}"><path d="M6 6l12 12M18 6L6 18"></path></svg><span style="display:{{a.numShow}}" data-no-i18n>{{a.num}}</span></span><span class="ap-ln" style="background:{{a.line}};display:{{a.lineShow}}"></span></div>
+<div class="ap-bd"><div class="ap-role wa-mono">{{a.role}}</div><div class="ap-who"><img src="{{a.av}}" width="32" height="32" alt=""><b>{{a.name}}</b><template data-if="a.you"><span class="ap-you wa-mono">You</span></template></div><div class="ap-state" style="color:{{a.fg}}">{{a.state}}</div></div>
 </div>
 </template>
 </div>
+<p class="ap-note">Requests move to the next approver once the current one approves. A rejection ends the request.</p>
 </template>
 </div>
 
@@ -641,7 +747,7 @@ class Component extends DCLogic {
     if (W.__fhI18n) { W.__fhI18n.comp = this; W.__fhI18n.walk(document.body); return; }
     const D = {
 // shell + nav
-"Grok":"غروك","HR management":"إدارة الموارد البشرية","Dashboard":"لوحة التحكم","User":"المستخدمون","Users":"المستخدمون","Requests":"الطلبات","Tasks":"المهام","Time & scheduling":"الوقت والجدولة","Shifts":"المناوبات","Scheduler":"المُجدول","Attendance":"الحضور","Attendance clarification":"توضيح الحضور","Medical maintenance":"الصيانة الطبية","Payroll & finance":"الرواتب والمالية","Payroll":"الرواتب","Employee benefits":"مزايا الموظفين","Salaries":"الرواتب الشهرية","Loans":"القروض","Settings":"الإعدادات","Profile":"الملف الشخصي",
+"Grok":"غروك","Part of a day":"جزء من اليوم","Who’s away, next three weeks":"من سيغيب خلال الأسابيع الثلاثة القادمة","November – December":"نوفمبر – ديسمبر","People away":"عدد الغائبين","Approved":"تمت الموافقة","Waiting for approval":"بانتظار الموافقة","Shift swap":"تبديل مناوبة","Weekend":"عطلة نهاية الأسبوع","Select a bar to open the request":"اختر شريطًا لفتح الطلب","Nobody away":"لا يوجد غائبون","Line manager":"المدير المباشر","HR manager":"مدير الموارد البشرية","Waiting for a decision":"بانتظار القرار","Not started":"لم يبدأ","You":"أنت","Requests move to the next approver once the current one approves. A rejection ends the request.":"ينتقل الطلب إلى المعتمِد التالي بعد موافقة الحالي. والرفض يُنهي الطلب.","HR management":"إدارة الموارد البشرية","Dashboard":"لوحة التحكم","User":"المستخدمون","Users":"المستخدمون","Requests":"الطلبات","Tasks":"المهام","Time & scheduling":"الوقت والجدولة","Shifts":"المناوبات","Scheduler":"المُجدول","Attendance":"الحضور","Attendance clarification":"توضيح الحضور","Medical maintenance":"الصيانة الطبية","Payroll & finance":"الرواتب والمالية","Payroll":"الرواتب","Employee benefits":"مزايا الموظفين","Salaries":"الرواتب الشهرية","Loans":"القروض","Settings":"الإعدادات","Profile":"الملف الشخصي",
 "OA":"أأ","Ozeer Ahmed":"عذير أحمد","Group HR Manager":"مدير الموارد البشرية للمجموعة","Account settings":"إعدادات الحساب","Reset password":"إعادة تعيين كلمة المرور","Log out":"تسجيل الخروج","older than 2 days":"أقدم من يومين","newer":"أحدث","approval rate":"نسبة الموافقة","of decided requests":"من الطلبات المحسومة","last month":"الشهر الماضي","Change to Origin version":"التبديل إلى نسخة أوريجن",
 "Collapse sidebar":"طي الشريط الجانبي","Language":"اللغة","Notifications, new":"إشعارات جديدة","Theme":"المظهر","Account menu":"قائمة الحساب",
 // dashboard
@@ -718,6 +824,10 @@ class Component extends DCLogic {
       [/^(.+), (\d+) days?$/, m => { const a = T(m[1]); return a ? a + '، ' + days(m[2]) : null; }],
       [/^Shift swap with (.+)$/, m => 'تبديل مناوبة مع ' + (names(m[1]) || m[1])],
       [/^With (.+)$/, m => 'مع ' + (names(m[1]) || m[1])],
+      [/^Most away: (\d+) (?:people|person) on (.+)$/, m => 'الأكثر غيابًا: ' + m[1] + ' يوم ' + S(m[2])],
+      [/^(.+) · until (.+)$/, m => S(m[1]) + ' · حتى ' + S(m[2])],
+      [/^(.+) · (\d+) days$/, m => S(m[1]) + ' · ' + days(m[2])],
+      [/^(Leave|Excuse|Shift swap) · (.+)$/, m => ({ 'Leave': 'إجازة', 'Excuse': 'استئذان', 'Shift swap': 'تبديل مناوبة' })[m[1]] + ' · ' + (/^With /.test(m[2]) ? 'مع ' + (names(m[2].slice(5)) || m[2].slice(5)) : S(m[2]))],
       [/^Waiting on (\d+) approvers$/, m => 'بانتظار ' + m[1] + ' من المعتمِدين'],
       [/^Payroll, (.+)$/, m => 'الرواتب، ' + S(m[1])],
       [/^Pay date (.+)$/, m => 'تاريخ الصرف ' + S(m[1])],
@@ -867,7 +977,7 @@ class Component extends DCLogic {
     const second = [['Dr. Nasser Al-Qahtani', 'm'], ['Hind Al-Otaibi', 'f']];
     const all = RAW.map((r, i) => {
       const status = st.over[r[0]] || r[8];
-      return { id: r[0], t1: r[2], t1fg: TT[r[1]][0], t1bg: TT[r[1]][1], t1bd: TT[r[1]][2], t2: r[4], t2fg: TT[r[3]][0], t2bg: TT[r[3]][1], t2bd: TT[r[3]][2],
+      return { id: r[0], c1: r[1], t1: r[2], t1fg: TT[r[1]][0], t1bg: TT[r[1]][1], t1bd: TT[r[1]][2], t2: r[4], t2fg: TT[r[3]][0], t2bg: TT[r[3]][1], t2bd: TT[r[3]][2],
         range: r[5], approver: r[6], apprG: r[7], av: this.avatar(r[7], i + 21), status, dot: ST[status], on: r[9],
         requester: r[10], empNo: r[11], reqAv: this.avatar(r[12], r[11] + 2), reason: r[13], mine: !!r[14], forMe: !!r[15], seed: i + 21 };
     });
@@ -881,22 +991,61 @@ class Component extends DCLogic {
     const total = defs.find(t => t.id === st.tab).n;
     const scopes = [['mine', 'My Requests'], ['all', 'Requests'], ['approvals', 'My Approvals']].map(s => ({ label: s[1], on: st.scope === s[0], pick: () => this.setState({ scope: s[0] }) }));
 
+    // who's away, next three weeks
+    const WMON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+    const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    let isAr = false; try { isAr = localStorage.getItem('farabiLang') === 'ar'; } catch (e) {}
+    const DL = isAr ? ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    const DAY = 864e5, ND = 21, ws = Date.UTC(2026, 10, 29), we = ws + (ND - 1) * DAY;
+    const pdates = t => (t.match(/\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/g) || []).map(x => { const pr = x.split(' '), mi = WMON[pr[1]]; return Date.UTC(mi < 6 ? 2027 : 2026, mi, +pr[0]); });
+    const waDays = [], cnt = [];
+    for (let i = 0; i < ND; i++) { const dt = new Date(ws + i * DAY), dw = dt.getUTCDay(); waDays.push({ l: DL[dw], n: dt.getUTCDate(), cls: (dw === 5 || dw === 6 ? 'we' : '') + (i === 0 ? ' today' : ''), we: dw === 5 || dw === 6 }); cnt.push(0); }
+    const waRows = [];
+    all.filter(r => (r.c1 === 'leave' || r.c1 === 'swap') && (r.status === 'Requested' || r.status === 'Approved')).forEach(r => {
+      const ds = pdates(r.range); if (!ds.length) return;
+      const s0 = ds[0], e0 = ds[ds.length - 1], a = Math.max(s0, ws), b = Math.min(e0, we);
+      if (b < a) return;
+      const si = Math.round((a - ws) / DAY), n = Math.round((b - a) / DAY) + 1, total = Math.round((e0 - s0) / DAY) + 1;
+      const swap = r.c1 === 'swap', part = /\d:\d/.test(r.range), clip = e0 > we;
+      const ed = new Date(e0), until = ed.getUTCDate() + ' ' + MN[ed.getUTCMonth()];
+      const label = part ? '' : clip ? r.t2 + ' · until ' + until : total >= 3 ? (r.t2.length > 9 && total <= 3 ? r.t2 : r.t2 + ' · ' + total + ' days') : '';
+      if (!swap) for (let k = si; k < si + n; k++) cnt[k]++;
+      const kind = r.c1 === 'swap' ? 'Shift swap' : r.t1 === 'Excuse request' ? 'Excuse' : 'Leave';
+      waRows.push({ name: r.approver, sub: kind + ' · ' + r.t2, l: (si / ND * 100).toFixed(3), w: (n / ND * 100).toFixed(3), label,
+        cls: (swap ? 'wa-swap' : r.status === 'Approved' ? 'wa-ok' : 'wa-wait') + (part ? ' wa-part' : '') + (clip ? ' wa-clip' : ''),
+        aria: r.approver + ', ' + kind + ' · ' + r.t2 + ', ' + r.range + ', ' + r.status,
+        tType: kind + ' · ' + r.t2, tDates: r.range, tStatus: swap && r.status === 'Requested' ? 'Waiting for approval' : r.status === 'Requested' ? 'Waiting for approval' : 'Approved', tId: r.id,
+        tDur: part ? (() => { const tm = r.range.match(/(\d{1,2}):(\d{2})\s*–\s*(\d{1,2}):(\d{2})/); if (!tm) return 'Part of a day'; const h = ((+tm[3] * 60 + +tm[4]) - (+tm[1] * 60 + +tm[2])) / 60; return h + (h === 1 ? ' hour' : ' hours'); })() : total + (total === 1 ? ' day' : ' days'),
+        cells: waDays.map(d => ({ cls: d.we ? 'we' : '' })),
+        open: () => this.setState({ sel: r.id, sheetTab: 'details', draft: '' }) });
+    });
+    const waCount = cnt.map((v, i) => ({ v: v ? String(v) : '·', cls: (waDays[i].we ? 'we' : '') + (v >= 2 ? ' hi' : '') }));
+    const mx = Math.max.apply(null, cnt), mi0 = cnt.indexOf(mx), md = new Date(ws + mi0 * DAY);
+    const waMost = mx ? 'Most away: ' + mx + (mx === 1 ? ' person on ' : ' people on ') + WD[md.getUTCDay()] + ' ' + md.getUTCDate() + ' ' + MN[md.getUTCMonth()] : 'Nobody away';
     // side sheet
     const sel = st.sel ? all.find(r => r.id === st.sel) : null;
     const open = !!sel;
-    let chain = [], comments = [], showApprove = false, showCancel = false;
+    let chain = [], comments = [], showApprove = false, showCancel = false, apDone = 0;
     if (sel) {
       const names = [[sel.approver, sel.apprG], second[0], second[1]];
       const stt = sel.status;
-      chain = names.map((n, i) => {
-        let state, bg, bd, fg, check = 'none', cross = 'none', dot = 'none';
-        if (stt === 'Approved') { state = 'Approved'; bg = '#14161c'; bd = '1px solid #14161c'; fg = '#1f7a4d'; check = 'block'; }
-        else if (stt === 'Rejected') { if (i === 0) { state = 'Rejected'; bg = '#d92d20'; bd = '1px solid #d92d20'; fg = '#b42318'; cross = 'block'; } else { state = 'Not reached'; bg = '#fff'; bd = '1.5px solid #d6d2ca'; fg = '#9aa0a8'; } }
-        else if (stt === 'Cancelled') { state = 'Cancelled'; bg = '#fff'; bd = '1.5px solid #d6d2ca'; fg = '#9aa0a8'; }
-        else if (i === 0) { state = 'Waiting'; bg = '#fff'; bd = '2px solid #14161c'; fg = '#8a5a00'; dot = 'block'; }
-        else { state = 'Queued'; bg = '#fff'; bd = '1.5px solid #d6d2ca'; fg = '#9aa0a8'; }
-        return { name: n[0], role: roles[i], av: this.avatar(n[1], sel.seed + i * 3), state, bg, bd, fg, check, cross, dot, line: stt === 'Approved' ? '#14161c' : '#e3e0da', lineShow: i === 2 ? 'none' : 'block' };
+      const steps = [[sel.approver, sel.apprG, sel.seed], ['Hamdan Ghanem Hamad', 'm', 3], ['Sarah Al-Ghamdi', 'f', 28]];
+      if (sel.approver === 'Hamdan Ghanem Hamad') steps[1] = ['Dr. Nasser Al-Qahtani', 'm', 9];
+      if (sel.approver === 'Sarah Al-Ghamdi') steps[2] = ['Hind Al-Otaibi', 'f', 4];
+      const roles2 = ['Line manager', 'HR manager', 'Payroll'];
+      const cur = stt === 'Requested' ? (sel.forMe ? 1 : 0) : -1;
+      chain = steps.map((n, i) => {
+        let state, cls, fg, check = 'none', cross = 'none', numShow = 'inline';
+        const done = stt === 'Approved' || (stt === 'Requested' && i < cur);
+        if (done) { state = 'Approved'; cls = 'done'; fg = '#6b7280'; check = 'block'; numShow = 'none'; }
+        else if (stt === 'Rejected' && i === 0) { state = 'Rejected'; cls = 'rej'; fg = '#b42318'; cross = 'block'; numShow = 'none'; }
+        else if (stt === 'Rejected') { state = 'Not reached'; cls = 'todo'; fg = '#9aa0a8'; }
+        else if (stt === 'Cancelled') { state = 'Cancelled'; cls = 'todo'; fg = '#9aa0a8'; }
+        else if (i === cur) { state = 'Waiting for a decision'; cls = 'cur'; fg = '#a8691f'; }
+        else { state = 'Not started'; cls = 'todo'; fg = '#6b7280'; }
+        return { num: i + 1, role: roles2[i], name: n[0], av: this.avatar(n[1], n[2]), you: n[0] === 'Hamdan Ghanem Hamad', state, cls, fg, check, cross, numShow, line: done ? '#3f7d58' : '#e3e0da', lineShow: i === 2 ? 'none' : 'block' };
       });
+      apDone = chain.filter(c => c.cls === 'done').length;
       const seeded = [{ who: sel.requester, av: sel.reqAv, when: sel.on, text: 'Submitted this request with the details above.' }];
       if (sel.status !== 'Requested') seeded.push({ who: sel.approver, av: sel.av, when: 'Today', text: sel.status === 'Approved' ? 'Approved. Please hand over open work before the leave starts.' : sel.status === 'Rejected' ? 'Rejected for now. Please speak with HR first.' : 'Cancelled by the requester.' });
       comments = seeded.concat((st.comments[sel.id] || []));
@@ -904,12 +1053,12 @@ class Component extends DCLogic {
       showCancel = sel.status === 'Requested' && sel.mine;
     }
     const setOver = (v) => () => { const o = Object.assign({}, st.over); o[st.sel] = v; this.setState({ over: o }); };
-    return { kpis, tabs, scopes, rows, noRows: rows.length === 0, onSearch: (e) => this.setState({ q: e.target.value }),
+    return { waDays, waRows, waCount, waMost, kpis, tabs, scopes, rows, noRows: rows.length === 0, onSearch: (e) => this.setState({ q: e.target.value }),
       stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
       showing: q ? 'Showing ' + rows.length + ' matching rows from this page' : 'Showing 1-' + rows.length + ' of ' + total + ' requests',
       sheetOpen: open, sel: sel || { t1: '', id: '', dot: '#ccc', status: '', requester: '', empNo: '', reqAv: '', av: '', approver: '', range: '', on: '', reason: '', t1fg: '', t1bg: '', t1bd: '', t2: '', t2fg: '', t2bg: '', t2bd: '' },
       closeSheet: () => this.setState({ sel: null }),
-      sheetTabs: [['details', 'Details'], ['approvers', 'Approvers']].map(t => ({ label: t[1], on: st.sheetTab === t[0], pick: () => this.setState({ sheetTab: t[0] }) })),
+      sheetTabs: [['details', 'Details'], ['approvers', 'Approvers']].map(t => ({ label: t[1], on: st.sheetTab === t[0], badge: t[0] === 'approvers' ? apDone + '/3' : '', bd: t[0] === 'approvers' ? 'inline-flex' : 'none', pick: () => this.setState({ sheetTab: t[0] }) })),
       showDetails: st.sheetTab === 'details', showApprovers: st.sheetTab === 'approvers', chain, comments, commentCount: comments.length,
       draft: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
       sendComment: () => { const t = st.draft.trim(); if (!t || !st.sel) return; const c = Object.assign({}, st.comments); c[st.sel] = (c[st.sel] || []).concat([{ who: 'Ozeer Ahmed', av: this.avatar('m', 99), when: 'Just now', text: t }]); this.setState({ comments: c, draft: '' }); },
@@ -925,6 +1074,95 @@ window.__render=()=>{const app=document.getElementById('app');app.innerHTML='';c
  if(comp.componentDidUpdate)comp.componentDidUpdate();};
 window.__render();
 comp.componentDidMount&&comp.componentDidMount();
-</script><script src="aafi/farabi-mascot-v2.js?v=20261212c" defer></script>
-<script src="aafi/aafi-cream.js?v=20261212c" defer></script>
-</body></html>
+</script><script src="aafi/farabi-mascot-v3.js?v=20261223a" defer></script>
+<script src="aafi/aafi-cream.js?v=20261223a" defer></script>
+<script id="uscroll-js">
+(function(){
+  /* Smooth, eased wheel scrolling for the Requests page (same engine as Users).
+     The page and the table share one wheel stream: the page glides until the toolbar reaches the
+     top bar, the rows glide inside the table, then the page glides on. Scrolling up reverses it.
+     Positions ease toward a target every frame (like Lenis), so mouse wheels feel as smooth as trackpads. */
+  var GAP = 12, EASE = 0.16;
+  var $ = function(q){ return document.querySelector(q); };
+  var tWin = window.scrollY, tIn = 0, cWin = window.scrollY, cIn = 0, raf = 0, last = 0, ours = false;
+  function pinY(){ var h = $('header'); return (h ? h.getBoundingClientRect().height : 56) + GAP; }
+  function size(){
+    var bar = $('.ubar'), sc = $('.uscroll'); if (!bar || !sc) return;
+    var off = sc.getBoundingClientRect().top - bar.getBoundingClientRect().top;
+    var h = Math.max(280, Math.round(window.innerHeight - pinY() - off - 16));
+    document.documentElement.style.setProperty('--uh', h + 'px');
+  }
+  function mark(){ var bar = $('.ubar'), c = $('.ucard'); if (!bar || !c) return; c.classList.toggle('pinned', Math.abs(bar.getBoundingClientRect().top - pinY()) < 2); }
+  function maxWin(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+  function room(){ var sc = $('.uscroll'); return sc ? Math.max(0, sc.scrollHeight - sc.clientHeight) : 0; }
+  function pinWin(){ var bar = $('.ubar'); return bar ? bar.getBoundingClientRect().top + window.scrollY - pinY() : 0; }
+
+  function frame(now){
+    var dt = last ? Math.min(64, now - last) : 16.7; last = now;
+    var k = 1 - Math.pow(1 - EASE, dt / 16.7);
+    cWin += (tWin - cWin) * k; cIn += (tIn - cIn) * k;
+    if (Math.abs(tWin - cWin) < 0.4) cWin = tWin;
+    if (Math.abs(tIn - cIn) < 0.4) cIn = tIn;
+    ours = true;
+    if (Math.round(cWin) !== Math.round(window.scrollY)) window.scrollTo(0, cWin);
+    var sc = $('.uscroll'); if (sc && Math.round(cIn) !== Math.round(sc.scrollTop)) sc.scrollTop = cIn;
+    ours = false; mark();
+    if (cWin !== tWin || cIn !== tIn) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
+  }
+  function kick(){ if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  // stay in sync with scrolling that does not come from the wheel (scrollbar drag, keyboard, find-in-page)
+  window.addEventListener('scroll', function(){ if (!ours && !raf) { tWin = cWin = window.scrollY; } mark(); }, { passive: true });
+  document.addEventListener('scroll', function(e){ var t = e.target; if (t && t.classList && t.classList.contains('uscroll') && !ours && !raf) { tIn = cIn = t.scrollTop; } }, true);
+
+  // keep the table's position when the page re-renders (sheet opens, filters change)
+  var orig = window.__render;
+  if (orig) window.__render = function(){ orig(); var n = $('.uscroll'); if (n) { size(); var r = room(); tIn = Math.min(tIn, r); cIn = Math.min(cIn, r); n.scrollTop = cIn; } mark(); };
+
+  window.addEventListener('wheel', function(e){
+    if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (e.target.closest && e.target.closest('[role=dialog],[role=listbox],.mtsheet,.fsheet,aside,textarea,select')) return;
+    var sc = $('.uscroll'); if (!sc) return;
+    e.preventDefault();
+    var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+    if (!raf) { tWin = cWin = window.scrollY; tIn = cIn = sc.scrollTop; }
+    var P = pinWin(), R = room(), M = maxWin(), step;
+    if (R < 2) { tWin = Math.max(0, Math.min(M, tWin + dy)); kick(); return; }
+    if (dy > 0) {
+      if (tWin < P - 0.5) { step = Math.min(dy, P - tWin); tWin += step; dy = 0; }   // glide to the pin and stop there
+      if (dy > 0 && tIn < R) { step = Math.min(dy, R - tIn); tIn += step; dy -= step; }
+      if (dy > 0) tWin = Math.min(M, tWin + dy);
+    } else if (dy < 0) {
+      if (tWin > P + 0.5) { step = Math.min(-dy, tWin - P); tWin -= step; dy = 0; }  // coming back up: stop at the pin
+      if (dy < 0 && tIn > 0) { step = Math.min(-dy, tIn); tIn -= step; dy += step; }
+      if (dy < 0) tWin = Math.max(0, tWin + dy);
+    }
+    kick();
+  }, { passive: false });
+
+  window.addEventListener('resize', size);
+  size(); mark();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  setTimeout(size, 600); setTimeout(size, 2000);
+})();
+</script>
+<script id="wa-tip-js">(function(){
+var AR=function(){try{return (window.__fhI18n&&window.__fhI18n.lang||localStorage.getItem('farabiLang'))==='ar'}catch(e){return false}};
+var L={en:{d:'Dates',u:'Duration',s:'Status',i:'Request',h:'Click to open the request'},ar:{d:'التواريخ',u:'المدة',s:'الحالة',i:'الطلب',h:'انقر لفتح الطلب'}};
+var tip,cur=null;
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tr(t){var f=window.__fhI18n&&window.__fhI18n.T;try{return AR()&&f?(f(t)||t):t}catch(e){return t}}
+function show(b,x){if(!tip){tip=document.createElement('div');tip.id='wa-tip';tip.setAttribute('role','tooltip');tip.setAttribute('data-no-i18n','');document.body.appendChild(tip)}
+var l=AR()?L.ar:L.en,st=b.getAttribute('data-ts'),dot=st==='Approved'?'#14161c':'#b9b4aa';
+tip.innerHTML='<div class="tn">'+esc(tr(b.getAttribute('data-tn')))+'</div><div class="tt">'+esc(tr(b.getAttribute('data-tt')))+'</div><dl><dt>'+l.d+'</dt><dd>'+esc(tr(b.getAttribute('data-td')))+'</dd><dt>'+l.u+'</dt><dd>'+esc(tr(b.getAttribute('data-tu')))+'</dd><dt>'+l.s+'</dt><dd><i style="background:'+dot+'"></i>'+esc(tr(st))+'</dd><dt>'+l.i+'</dt><dd>'+esc(b.getAttribute('data-ti'))+'</dd></dl><div class="wa-th">'+l.h+'</div>';
+tip.setAttribute('dir',AR()?'rtl':'ltr');place(b,x);tip.classList.add('on');cur=b}
+function place(b,x){var r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,cx=(x==null?r.left+Math.min(r.width,200)/2:x);
+var left=Math.max(12,Math.min(innerWidth-w-12,cx-w/2)),top=r.top-h-10;if(top<12)top=r.bottom+10;tip.style.left=left+'px';tip.style.top=top+'px'}
+function hide(){if(tip)tip.classList.remove('on');cur=null}
+document.addEventListener('mouseover',function(e){var b=e.target.closest&&e.target.closest('.wa-bar');if(b&&b!==cur)show(b,e.clientX);else if(!b&&cur)hide()});
+document.addEventListener('mousemove',function(e){if(cur&&tip)place(cur,e.clientX)});
+document.addEventListener('focusin',function(e){var b=e.target.closest&&e.target.closest('.wa-bar');if(b)show(b,null)});
+document.addEventListener('focusout',function(e){if(e.target.closest&&e.target.closest('.wa-bar'))hide()});
+document.addEventListener('scroll',hide,true);document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.wa-bar'))hide()});
+})();</script></body></html>

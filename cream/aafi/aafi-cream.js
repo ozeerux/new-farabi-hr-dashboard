@@ -3,6 +3,7 @@
  * Load after one version of Aafi on every Cream page:
  *   <script src="aafi/farabi-mascot.js" defer></script>      Aafi v.1
  *   (or <script src="aafi/farabi-mascot-v2.js" defer></script>  Aafi v.2, furry)
+ *   (or <script src="aafi/farabi-mascot-v3.js" defer></script>  Aafi v.3, illustrated)
  *   <script src="aafi/aafi-cream.js" defer></script>
  *
  * The Cream pages rebuild #app on every comp.setState, so Aafi lives on <body>
@@ -12,8 +13,9 @@
   'use strict';
   if (!window.FarabiMascot) return;
   // Aafi v.2 (furry) registers <farabi-mascot-v2>; v.1 registers <farabi-mascot>.
-  var V2 = !!window.FarabiMascotV2 && window.FarabiMascot === window.FarabiMascotV2;
-  var TAG = V2 ? 'farabi-mascot-v2' : 'farabi-mascot';
+  var V3 = !!window.FarabiMascotV3 && window.FarabiMascot === window.FarabiMascotV3;
+  var V2 = V3 || (!!window.FarabiMascotV2 && window.FarabiMascot === window.FarabiMascotV2);
+  var TAG = V3 ? 'farabi-mascot-v3' : V2 ? 'farabi-mascot-v2' : 'farabi-mascot';
 
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') || 'index';
   var isAr = function () { return (document.documentElement.lang || '').slice(0, 2) === 'ar'; };
@@ -36,8 +38,28 @@
     settings: [['Pin the settings you use most so they stay at the top.', 'ثبّت الإعدادات التي تستخدمها كثيراً لتبقى في الأعلى.']],
     profile: [['Keep two-step sign-in on to protect your account.', 'أبقِ التحقق بخطوتين مفعّلاً لحماية حسابك.']],
     emails: [['Preview each template on desktop and mobile before you send it.', 'عاين كل قالب على الكمبيوتر والجوال قبل إرساله.']],
+    'design-system': [['Every Cream colour, type style and component is on this page.', 'كل ألوان Cream وخطوطها ومكوناتها في هذه الصفحة.']],
     login: [['Your password stays private. I look away while you type it.', 'كلمة المرور خاصة بك، وأنا أغمض عينيّ أثناء كتابتها.']]
   };
+
+  // One short line the first time each section is opened.
+  var SECTIONS = {
+    index: {
+      workforce: ['Workforce shows who works where, by branch and department.', 'القوى العاملة تعرض توزيع الموظفين حسب الفرع والقسم.'],
+      attendance: ['Attendance shows who checked in and who was late.', 'الحضور يعرض من سجّل حضوره ومن تأخر.'],
+      payroll: ['Payroll shows where this month’s salaries stand.', 'الرواتب تعرض وضع رواتب هذا الشهر.']
+    },
+    profile: {
+      job: ['Your role, manager and branch are here.', 'هنا مسماك الوظيفي ومديرك وفرعك.'],
+      finance: ['Your salary and bank details are here.', 'هنا راتبك وبياناتك البنكية.'],
+      contract: ['Your contract details are here.', 'هنا تفاصيل عقدك.'],
+      leaves: ['Your leave is here.', 'هنا إجازاتك.'],
+      attendance: ['Your own attendance is here.', 'هنا سجل حضورك.'],
+      assets: ['The equipment you hold is listed here.', 'هنا الأصول التي في عهدتك.'],
+      security: ['Change your password or two-step sign-in here.', 'غيّر كلمة المرور أو التحقق بخطوتين من هنا.']
+    }
+  };
+  var toldSection = {};
 
   function sheetOpen(st) { return !!(st && (st.mtOpen || st.sel || st.selUser || st.fltOpen || st.fOpen)); }
   function count(o) { var n = 0; for (var k in o) if (o[k]) n++; return n; }
@@ -49,7 +71,7 @@
 
   // First sign-in: after the circulars, the view zooms in on Aafi, who introduces itself.
   // v.2 uses a new key, so people who met v.1 also meet the furry Aafi once.
-  var INTRO_KEY = V2 ? 'aafi-v2-intro-seen' : 'aafi-intro-seen';
+  var INTRO_KEY = V3 ? 'aafi-v3-intro-seen' : V2 ? 'aafi-v2-intro-seen' : 'aafi-intro-seen';
   function introNeeded() {
     if (page !== 'index') return false;
     if (/[?&]aafiIntro\b/.test(location.search)) return true;
@@ -174,7 +196,7 @@
     var firstTime = introNeeded();
     var aafi = window.FarabiMascot.mount({
       lang: 'auto',
-      size: V2 ? 76 : 84,
+      size: V3 ? 88 : V2 ? 76 : 84,
       greeting: firstTime ? false : function (lang) {
         return lang === 'ar' ? 'مرحباً! أنا عافي. سأرافقك أثناء عملك في الفارابي.' : "Marhaban! I'm Aafi. I'll keep you company while you work.";
       },
@@ -254,6 +276,15 @@
             } catch (e) { /* ignore */ }
           }, 700);
           return;
+        }
+
+        if ('tab' in patch && st.tab !== prev.tab) {
+          var line = (SECTIONS[page] || {})[st.tab];
+          if (line && !toldSection[st.tab]) { toldSection[st.tab] = 1; return aafi.react('curious', { say: T(line[0], line[1]) }); }
+        }
+        if ('sheetTab' in patch && st.sheetTab !== prev.sheetTab && st.sheetTab === 'approvers' && !toldSection.approvers) {
+          toldSection.approvers = 1;
+          return aafi.react('curious', { say: T('This is who approves the request, in order.', 'هؤلاء هم المعتمدون على الطلب بالترتيب.') });
         }
 
         var changes = ['tab', 'range', 'mtTab', 'scope', 'tpl', 'lang', 'device', 'view', 'colorBy', 'dept', 'sheetTab', 'edit'];
